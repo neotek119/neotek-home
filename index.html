@@ -55,12 +55,7 @@ img{display:block;max-width:100%}
 .logo b{font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.05;display:block;color:var(--ink)}
 @media (min-width:900px){ .logo b{font-size:29px} }
 .logo b i{font-style:normal;color:var(--green)}
-.mark{display:inline-grid;grid-template-columns:9px 9px;gap:2px;margin-right:8px;vertical-align:-3px}
-.mark i{width:9px;height:9px;border-radius:1.5px;display:block}
-.mark i:nth-child(1){background:#0b57c9}
-.mark i:nth-child(2){background:#25b6e8}
-.mark i:nth-child(3){background:#2e9e4f}
-.mark i:nth-child(4){background:#6c4ad1}
+.mark{display:inline-block;height:1.22em;width:auto;margin-right:8px;vertical-align:-.26em}
 .logo small{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:-.01em;margin-top:3px}
 .logo .dealer{display:none}
 @media (min-width:520px){ .logo .dealer{display:inline} }
@@ -218,7 +213,7 @@ footer .r{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px;font-weigh
 <header class="hd">
   <div class="wrap hd-in">
     <a class="logo" href="#top">
-      <b><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>네오텍전산</b>
+      <b><img class="mark" src="mark.png" alt="" aria-hidden="true">네오텍전산</b>
       <small>부산·경남 임대·렌탈 전문<span class="dealer"> · 신도리코 부산 정식 대리점</span></small>
     </a>
     <nav class="nav" aria-label="메뉴">
