@@ -50,7 +50,8 @@ img{display:block;max-width:100%}
 
 /* header */
 .hd{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
-.hd-in{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:12px 0}
+.hd-in{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:12px 10px}
+@media (min-width:900px){ .hd-in{padding:12px 12px} }
 .logo b{font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.05;display:block;color:var(--ink)}
 @media (min-width:900px){ .logo b{font-size:29px} }
 .logo b i{font-style:normal;color:var(--green)}
@@ -177,7 +178,8 @@ section{padding:44px 0 10px}
 /* call bar */
 .callbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 14px rgba(0,0,0,.18);background:#1f2b34;color:#fff;margin-top:30px}
 @media (prefers-color-scheme: dark){ .callbar{background:#0d1419;border-top:1px solid #22303a} }
-.callbar-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 0 12px}
+.callbar-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 10px 12px}
+@media (min-width:900px){ .callbar-in{padding:12px 12px} }
 @media (min-width:760px){ .callbar-in{flex-wrap:nowrap} }
 .callbar .lbl{font-size:13px;color:#9fb3c2;font-weight:600;white-space:nowrap}
 .callbar strong{font-size:19px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
