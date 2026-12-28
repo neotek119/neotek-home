@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네오텍전산</title>
+<style>
+/* Look: a clean rental-shop storefront (오피스닷 참고) —
+   white page, thin notice ribbon, text logo + inline menu,
+   beige hero with photo on the right, 4 product cards, gallery, sticky call bar. */
+:root{
+  --bg:#ffffff;
+  --soft:#f4f7fb;
+  --cream:#eef4fc;
+  --ink:#101c2c;
+  --muted:#5c6775;
+  --line:#e2e8f0;
+  --brown:#0b57c9;
+  --brown-2:#1d6fe0;
+  --green:#0b57c9;
+  --green-deep:#0a4096;
+  --chip:#eaf2ff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121212;
+    --soft:#181e26;
+    --cream:#111a25;
+    --ink:#eef3f9;
+    --muted:#9fadbd;
+    --line:#28323f;
+    --brown:#5ea0ff;
+    --brown-2:#82b7ff;
+    --green:#3d8bfd;
+    --green-deep:#8cbaff;
+    --chip:#1d2733;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;padding-bottom:calc(84px + env(safe-area-inset-bottom));font-family:Pretendard, system-ui, -apple-system, sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+@media (min-width:900px){ .wrap{padding:0 28px} }
+
+/* draft ribbon */
+.ribbon{background:#e8f0fb;color:#0a4096;font-size:13px;font-weight:700;text-align:center;padding:7px 10px}
+@media (prefers-color-scheme: dark){ .ribbon{background:#17283d;color:#9fc5ff} }
+
+/* header */
+.hd{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+.hd-in{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:12px 0}
+.logo b{font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.05;display:block;color:var(--ink)}
+@media (min-width:900px){ .logo b{font-size:29px} }
+.logo b i{font-style:normal;color:var(--green)}
+.mark{display:inline-grid;grid-template-columns:9px 9px;gap:2px;margin-right:8px;vertical-align:-3px}
+.mark i{width:9px;height:9px;border-radius:1.5px;display:block}
+.mark i:nth-child(1){background:#0b57c9}
+.mark i:nth-child(2){background:#25b6e8}
+.mark i:nth-child(3){background:#2e9e4f}
+.mark i:nth-child(4){background:#6c4ad1}
+.logo small{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:-.01em;margin-top:3px}
+.logo .dealer{display:none}
+@media (min-width:520px){ .logo .dealer{display:inline} }
+.nav{display:none;gap:22px;font-size:15px;font-weight:600;color:#333;white-space:nowrap}
+@media (prefers-color-scheme: dark){ .nav{color:#ddd} }
+@media (min-width:940px){ .nav{display:flex} }
+.hd-tel{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--green-deep);white-space:nowrap}
+@media (min-width:900px){ .hd-tel{font-size:15px} }
+.hd-tel small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+
+/* hero */
+.hero{background:var(--cream);border-bottom:1px solid var(--line)}
+.hero-in{display:grid;grid-template-columns:1fr;gap:0;align-items:center}
+@media (min-width:900px){ .hero-in{grid-template-columns:1.05fr .95fr;min-height:430px} }
+.hero-txt{padding:34px 4px 30px}
+@media (min-width:900px){ .hero-txt{padding:46px 30px 46px 10px} }
+.pill{display:inline-block;background:var(--brown);color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:-.01em;margin-bottom:14px}
+h1{font-size:clamp(28px,5.2vw,44px);line-height:1.28;letter-spacing:-.035em;margin:0;font-weight:800;word-break:keep-all}
+h1 em{font-style:normal;color:var(--brown-2)}
+.hero p{margin:14px 0 0;color:#444;font-size:16.5px;line-height:1.6;word-break:keep-all}
+@media (prefers-color-scheme: dark){ .hero p{color:#c9c9c9} }
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:10px;font-weight:800;font-size:16px;letter-spacing:-.02em}
+.hero-btns .call{background:var(--green);color:#fff;box-shadow:0 8px 18px rgba(11,87,201,.22)}
+.hero-btns .map{background:var(--bg);border:1.5px solid #cdd8e6;color:var(--ink)}
+.hero-img{height:100%;min-height:220px;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+@media (max-width:899px){ .hero-img{max-height:280px} }
+
+/* section */
+section{padding:44px 0 10px}
+.sec-head{text-align:center;margin-bottom:22px}
+.sec-head h2{font-size:clamp(22px,3.2vw,30px);letter-spacing:-.03em;margin:0;font-weight:800}
+.sec-head p{margin:6px 0 0;color:var(--muted);font-size:15px}
+
+/* quick buttons row */
+.quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 6px;padding:0;list-style:none}
+.quick a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #cdd8e6;border-radius:999px;font-size:14px;font-weight:700;color:#3a4656}
+@media (prefers-color-scheme: dark){ .quick a{border-color:#3a3a3a;color:#ddd} }
+
+/* product cards */
+.tabs{display:flex;gap:18px;justify-content:center;margin:0 0 18px;padding:0;list-style:none;font-size:15px;font-weight:700}
+.tabs button{all:unset;cursor:pointer;padding:6px 2px;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (min-width:880px){ .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px} }
+.cards.solo{grid-template-columns:minmax(0,1fr);max-width:420px;margin:0 auto;gap:26px}
+.cards.solo .card h3{font-size:19px}
+.cards.solo .card .price{font-size:20px}
+.cards.solo .card .spec{font-size:15px}
+.cards.solo .card .brand{font-size:13px;margin-top:12px}
+@media (min-width:880px){ .cards.solo{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;gap:30px} }
+.card{display:flex;flex-direction:column;min-width:0}
+.thumb{aspect-ratio:1/1;background:var(--soft);border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;overflow:hidden;position:relative}
+.thumb .ph{text-align:center;padding:10px}
+.thumb .ph b{display:block;font-size:clamp(22px,3.4vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.thumb .ph span{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+.thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.card .brand{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin-top:10px}
+.card.canon .brand{color:#c8502f}
+.card.shin .brand{color:var(--green-deep)}
+.card.brother .brand{color:#0f4c9c}
+.card.hp .brand{color:#0b6bb5}
+.card h3{margin:2px 0 0;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:-.02em;word-break:keep-all}
+.card .price{margin-top:8px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.card .price small{font-weight:600;font-size:12px;color:var(--muted);margin-left:3px}
+.card .spec{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.5;word-break:keep-all}
+
+/* gallery */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:880px){ .shots{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} }
+.shots figure{margin:0;border-radius:6px;overflow:hidden;background:var(--soft);border:1px solid var(--line);position:relative}
+.shots img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+
+/* services */
+.svc{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:760px){ .svc{grid-template-columns:1fr 1fr} }
+.svc .item{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.svc .num{flex:none;width:34px;height:34px;border-radius:999px;background:var(--chip);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--brown)}
+.svc b{display:block;font-size:16px;letter-spacing:-.02em;line-height:1.35}
+.svc span{display:block;font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:2px;word-break:keep-all}
+
+/* perks */
+.perks{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 6px;list-style:none;justify-content:center}
+.perks li{background:var(--chip);color:var(--brown);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr;gap:12px;border:1px solid var(--line);border-radius:12px;padding:6px 18px;background:var(--bg)}
+@media (min-width:760px){ .visit{grid-template-columns:1fr 1fr;gap:0 28px} }
+.visit .row{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.visit .k{color:var(--muted);font-size:13.5px;font-weight:700;padding-top:2px}
+.visit .v{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.45}
+.visit .v small{display:block;font-weight:500;color:var(--muted);font-size:13.5px;margin-top:2px}
+.visit a{color:var(--green-deep);font-weight:800}
+.mapbox{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#e9eef3}
+.mapbox .mapgo{display:block;text-decoration:none}
+.mapbox img{display:block;width:100%;height:auto}
+.mapbox .credit{display:block;padding:6px 10px;font-size:11px;color:var(--muted);text-align:right;background:var(--bg)}
+
+/* trust strip */
+.trust{border-bottom:1px solid var(--line)}
+.trust-in{display:grid;grid-template-columns:1fr}
+@media (min-width:760px){ .trust-in{grid-template-columns:repeat(3,1fr)} }
+.trust-in div{display:flex;gap:10px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.trust-in div:last-child{border-bottom:0}
+@media (min-width:760px){ .trust-in div{border-bottom:0;border-left:1px solid var(--line);padding:16px 20px} .trust-in div:first-child{border-left:0} }
+.trust b{color:var(--brown)}
+.trust span{color:var(--muted);font-weight:600;font-size:13px}
+
+/* note */
+.note{margin:22px 0 0;border:1px dashed #cfc9bb;border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.75;color:var(--muted)}
+.note b{color:var(--ink)}
+
+/* call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 14px rgba(0,0,0,.18);background:#1f2b34;color:#fff;margin-top:30px}
+@media (prefers-color-scheme: dark){ .callbar{background:#0d1419;border-top:1px solid #22303a} }
+.callbar-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 0 12px}
+@media (min-width:760px){ .callbar-in{flex-wrap:nowrap} }
+.callbar .lbl{font-size:13px;color:#9fb3c2;font-weight:600;white-space:nowrap}
+.callbar strong{font-size:19px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.callbar .go{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:8px;background:#2f6fd6;color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
+.callbar .go.tel{background:var(--green)}
+@media (max-width:600px){
+  .callbar .lbl{display:none}
+  .callbar .go{padding:0 16px;font-size:14px}
+  .callbar strong{font-size:17px}
+  .callbar .go{min-height:42px;padding:0 16px;font-size:14px}
+}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:24px 0 16px;color:var(--muted);font-size:13px;line-height:1.8}
+footer strong{color:var(--ink);font-size:15px}
+footer .r{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px;font-weight:600}
+
+.sheet-bg{position:fixed;inset:0;background:rgba(15,25,35,.45);z-index:60;display:none}
+.sheet-bg.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:18px 18px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2);display:none;max-width:520px;margin:0 auto}
+@media (prefers-color-scheme: dark){ .sheet{background:#16202a;color:#e9f0f5} }
+.sheet.on{display:block}
+.sheet h3{margin:0 0 6px;font-size:20px;font-weight:800}
+.sheet p{margin:0 0 14px;font-size:16px;color:#5b6b78;line-height:1.5}
+@media (prefers-color-scheme: dark){ .sheet p{color:#a8bccb} }
+.sheet .num{font-size:28px;font-weight:800;letter-spacing:.01em;text-align:center;padding:6px 0 16px;text-align:center;user-select:all}
+.sheet .acts{display:flex;gap:10px}
+.sheet .acts a,.sheet .acts button{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;font-size:17px;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.sheet .acts .copy{background:#eef3f8;color:#1f2b34}
+.sheet .acts .call{background:#1f7a4d;color:#fff}
+.sheet .close{display:block;width:100%;margin-top:10px;min-height:44px;border:0;background:none;color:#7b8b98;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top">
+      <b><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>네오텍전산</b>
+      <small>부산·경남 임대·렌탈 전문<span class="dealer"> · 신도리코 부산 정식 대리점</span></small>
+    </a>
+    <nav class="nav" aria-label="메뉴">
+      <a href="#models">복합기 렌탈</a>
+      <a href="#gallery">설치 사례</a>
+      <a href="#services">하는 일</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+    <a class="hd-tel" href="tel:0513329413">
+      <span>
+        <small>전화상담</small>
+        051-332-9413
+      </span>
+    </a>
+  </div>
+</header>
+
+<section class="hero" id="top" style="padding:0">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <span class="pill">신도리코 부산 정식 대리점 · 부산·경남 임대·렌탈</span>
+      <h1>복사기·프린터 관리는<br>전문가에게, <em>지속적인 관리</em>까지.</h1>
+      <p>렌탈부터 잉크·토너, 고장 수리와 방문점검까지.<br>부산·경남 사무실의 사무기를 맡아 관리해 드립니다.</p>
+      <div class="hero-btns">
+        <a class="call" href="tel:0513329413">전화 상담 051-332-9413</a>
+        <a class="map" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EB%B6%81%EA%B5%AC%20%EC%9D%98%EC%84%B1%EB%A1%9C%2069" target="_blank" rel="noopener">오시는 길</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="hero-sindoh.jpg" alt="신도리코 본사 빌딩 간판">
+    </div>
+  </div>
+</section>
+
+<section class="trust" style="padding:0">
+  <div class="wrap trust-in">
+    <div><b>신도리코 부산 정식 대리점</b> <span>정품 부품 · 공식 A/S</span></div>
+    <div><b>2002년부터</b> <span>부산·경남에서 쌓아 온 관리 노하우</span></div>
+    <div><b>원격지원 · 정기점검</b> <span>렌탈 후 관리까지 책임</span></div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>추천 복합기 렌탈</h2>
+      <p>사무실 환경에 딱 맞는 기종을 골라 드립니다</p>
+    </div>
+
+    <ul class="tabs" role="tablist">
+      <li><button role="tab" aria-selected="true" data-cat="all">전체</button></li>
+      <li><button role="tab" aria-selected="false" data-cat="copy">복사기</button></li>
+      <li><button role="tab" aria-selected="false" data-cat="print">프린터/복합기</button></li>
+    </ul>
+
+    <div class="cards">
+      <div class="card shin" data-cat="copy">
+        <div class="thumb"><img src="d320.jpg" alt="신도리코 D320 컬러 복합기"></div>
+        <span class="brand">신도리코</span>
+        <h3>신도리코 D320 컬러 복합기</h3>
+        <div class="price">월 12만 원<small>흑백 3,000장·컬러 500장 포함</small></div>
+        <p class="spec">A3 컬러 복합기 · 분당 22매 · 약정 3년</p>
+      </div>
+
+      <div class="card shin" data-cat="copy">
+        <div class="thumb"><img src="n631.jpg" alt="신도리코 N631 흑백 복합기"></div>
+        <span class="brand">신도리코</span>
+        <h3>신도리코 N631 흑백 복합기</h3>
+        <div class="price">월 10만 원<small>흑백 3,000장 포함</small></div>
+        <p class="spec">A3 흑백 복합기 · 분당 36매 · 약정 3년</p>
+      </div>
+
+      <div class="card canon" data-cat="print">
+        <div class="thumb"><img src="gx7192.jpg" alt="캐논 MAXIFY GX7192 무한잉크 프린터"></div>
+        <span class="brand">캐논</span>
+        <h3>캐논 MAXIFY GX7192 무한잉크 프린터</h3>
+        <div class="price">월 4만 원<small>월 3,000장 포함</small></div>
+        <p class="spec">정품무한잉크 · A4 복사·스캔·팩스 · 자동양면 · 약정 1년</p>
+      </div>
+
+      <div class="card canon" data-cat="print">
+        <div class="thumb"><img src="gx5590.jpg" alt="캐논 MAXIFY GX5590 무한잉크 프린터"></div>
+        <span class="brand">캐논</span>
+        <h3>캐논 MAXIFY GX5590 무한잉크 프린터</h3>
+        <div class="price">월 3만 5,000원<small>월 3,000장 포함</small></div>
+        <p class="spec">정품무한잉크 · 흑백 24매·컬러 15.5매 · 최대 600매 적재 · 자동양면 · 약정 1년</p>
+      </div>
+
+      <div class="card brother" data-cat="print">
+        <div class="thumb"><img src="mfc-l8900cdw.jpg" alt="브라더 MFC-L8900CDW 컬러 레이저 복합기"></div>
+        <span class="brand">브라더</span>
+        <h3>브라더 MFC-L8900CDW 컬러 레이저 복합기</h3>
+        <div class="price">월 7만 원<small>흑백·컬러 합 1,000장 포함</small></div>
+        <p class="spec">A4 컬러 레이저 · 분당 31매 · 인쇄·스캔·복사·팩스 · 자동양면 · 약정 2년</p>
+      </div>
+
+      <div class="card hp" data-cat="print">
+        <div class="thumb"><img src="hp9730.jpg" alt="HP 오피스젯 프로 9730 와이드 포맷 복합기"></div>
+        <span class="brand">HP</span>
+        <h3>HP 오피스젯 프로 9730 와이드 포맷 복합기</h3>
+        <div class="price">월 5만 원<small>월 3,000장 포함</small></div>
+        <p class="spec">A3 와이드 잉크젯 · 인쇄·복사·스캔 · 분당 흑백 22매·컬러 18매 · 35매 자동급지 · 자동양면 · 용지 2단 · 약정 1년</p>
+      </div>
+
+      <div class="card hp" data-cat="print">
+        <div class="thumb"><img src="hp9720.jpg" alt="HP 오피스젯 프로 9720 와이드 포맷 복합기"></div>
+        <span class="brand">HP</span>
+        <h3>HP 오피스젯 프로 9720 와이드 포맷 복합기</h3>
+        <div class="price">월 4만 5,000원<small>월 3,000장 포함</small></div>
+        <p class="spec">A3 와이드 잉크젯 · 인쇄·복사·스캔 · 분당 흑백 22매·컬러 18매 · 35매 자동급지 · 자동양면 · 용지 1단 · 약정 1년</p>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+<section id="gallery" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>납품설치 사례</h2>
+      <p>실제로 설치해 드린 사무실과 매장 안 풍경입니다</p>
+    </div>
+    <div class="shots">
+      <figure><img src="install.jpg" alt="사무실 프린터 설치 사진"><figcaption>사무실 설치 현장</figcaption></figure>
+      <figure><img src="sign.jpg" alt="네오텍전산 가게 간판"><figcaption>네오텍전산 간판</figcaption></figure>
+      <figure><img src="shop-2.jpg" alt="매장 안 복합기와 토너 선반"><figcaption>매장 안 복합기·토너</figcaption></figure>
+      <figure><img src="shop-1.jpg" alt="매장 안 소모품 진열"><figcaption>소모품 진열</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>네오텍전산이 하는 일</h2>
+      <p>필요한 것만 딱, 빨리 챙겨 드려요</p>
+    </div>
+    <div class="svc">
+      <div class="item"><span class="num">1</span><div><b>복사기·프린터 렌탈</b><span>사무실 크기와 매수에 맞춰 기종을 골라 드려요.</span></div></div>
+      <div class="item"><span class="num">2</span><div><b>잉크·토너 판매 · 충전</b><span>무한잉크 개조부터 토너 납품까지.</span></div></div>
+      <div class="item"><span class="num">3</span><div><b>복합기·프린터 수리</b><span>고장 진단부터 부품 교체, 당일 A/S.</span></div></div>
+      <div class="item"><span class="num">4</span><div><b>컴퓨터 수리 · 업그레이드</b><span>조립PC, 모니터 수리, 데이터 복구까지.</span></div></div>
+      <div class="item"><span class="num">5</span><div><b>기업체 토너 납품</b><span>거래처의 부품 유지와 보수까지 맡아요.</span></div></div>
+      <div class="item"><span class="num">6</span><div><b>무상관리 · 정기점검</b><span>원격지원과 방문점검을 해 드려요.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="perks" style="padding-top:26px">
+  <div class="wrap">
+    <ul class="perks">
+      <li>무상관리</li><li>맞춤기기 컨설팅</li><li>자유계약</li><li>원격지원</li><li>당일설치</li><li>당일 A/S</li><li>정기점검</li>
+    </ul>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>찾아오시는 길</h2>
+      <p>숙등역에서 걸어서 5분이에요</p>
+    </div>
+    <div class="visit">
+      <div class="row"><span class="k">주소</span><span class="v">부산 북구 의성로 69<small>덕천동 317-7 · 숙등역 도보 5분 · 부산·경남 출장 설치</small></span></div>
+      <div class="row"><span class="k">영업시간</span><span class="v">평일 9:00 ~ 19:00<small>토요일·일요일 휴무</small></span></div>
+      <div class="row"><span class="k">전화</span><span class="v"><a href="tel:0513329413">051-332-9413</a><br><a href="tel:0513651190">051-365-1190</a></span></div>
+      <div class="row"><span class="k">대리점</span><span class="v">신도리코 부산 정식 대리점<small>부산·경남 임대·렌탈 전문 · 2002년부터</small></span></div>
+    </div>
+    <div class="mapbox">
+      <a class="mapgo" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EB%B6%81%EA%B5%AC%20%EC%9D%98%EC%84%B1%EB%A1%9C%2069" target="_blank" rel="noopener" aria-label="네이버 지도에서 네오텍전산 위치 열기">
+        <img src="map.png" alt="네오텍전산 위치 지도 — 부산 북구 의성로 69" width="900" height="560">
+      </a>
+      <span class="credit">지도를 누르면 네이버 지도로 열려요 · © OpenStreetMap</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="r"><strong>네오텍전산</strong><span>신도리코 부산 정식 대리점</span><span>부산·경남 임대·렌탈 전문</span></div>
+    부산 북구 의성로 69 · 051-332-9413 · 051-365-1190
+  </div>
+</footer>
+
+<div class="callbar">
+  <div class="wrap callbar-in">
+    <span class="lbl">전화상담</span>
+    <strong>051-332-9413</strong>
+    <a class="go tel" href="tel:0513329413">전화 걸기</a>
+    <button class="go" id="rentalBtn" type="button">렌탈 문의</button>
+  </div>
+</div>
+
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="rentalSheet" role="dialog" aria-label="렌탈 문의">
+  <h3>렌탈 문의</h3>
+  <p>아래 휴대폰 번호로 문자 보내 주시면 바로 답장드립니다.<br>번호를 꾹 눌러 복사하셔도 돼요.</p>
+  <div class="num">010-4872-2047</div>
+  <div class="acts">
+    <button class="copy" id="copyNum" type="button">번호 복사</button>
+    <a class="call" href="tel:01048722047">전화 걸기</a>
+  </div>
+  <button class="close" id="sheetClose" type="button">닫기</button>
+</div>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tabs button');
+  var cards = document.querySelectorAll('.cards .card');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+      t.setAttribute('aria-selected','true');
+      var c = t.getAttribute('data-cat');
+      cards.forEach(function(card){
+        card.style.display = (c==='all' || card.getAttribute('data-cat')===c) ? '' : 'none';
+      });
+      t.closest('.wrap').querySelector('.cards').classList.toggle('solo', c==='copy');
+    });
+  });
+
+  var rb=document.getElementById('rentalBtn'), sb=document.getElementById('rentalSheet'), bg=document.getElementById('sheetBg');
+  function openSheet(){ sb.classList.add('on'); bg.classList.add('on'); }
+  function closeSheet(){ sb.classList.remove('on'); bg.classList.remove('on'); }
+  if(rb){ rb.addEventListener('click', openSheet); }
+  bg.addEventListener('click', closeSheet);
+  document.getElementById('sheetClose').addEventListener('click', closeSheet);
+  document.getElementById('copyNum').addEventListener('click', function(){
+    var t='01048722047', b=this;
+    function done(){ b.textContent='복사됐어요'; setTimeout(function(){ b.textContent='번호 복사'; },1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ b.textContent='복사가 안 되면 꾹 눌러 주세요'; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
